@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 世界杯赛程 · 美加墨</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+SC:wght@400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif;
+    background: #0a0e14;
+    color: #e0e0e0;
+    min-height: 100vh;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 30%, #162447 60%, #0d1b2a 100%);
+    padding: 60px 24px 48px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 6vw, 56px);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    position: relative;
+  }
+  .hero h1 .gold { color: #d4af37; }
+  .hero h1 .white { color: #ffffff; }
+  .hero .subtitle {
+    margin-top: 12px;
+    font-size: 16px;
+    color: #8899aa;
+    position: relative;
+  }
+  .hero .meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .hero .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #aabbcc;
+  }
+  .hero .meta-icon { font-size: 18px; }
+
+  /* ── Container ── */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+
+  /* ── Section ── */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 48px 0 24px;
+    color: #fff;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(212,175,55,0.4), transparent);
+    border-radius: 1px;
+  }
+  .section-title .icon { font-size: 24px; }
+
+  /* ── Match Cards ── */
+  .match-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .match-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 18px 20px;
+    transition: all 0.25s;
+  }
+  .match-card:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(212,175,55,0.2);
+  }
+  .match-card.live {
+    border-color: rgba(212,175,55,0.5);
+    background: rgba(212,175,55,0.06);
+    position: relative;
+  }
+  .match-card .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .badge-today { background: #d4af37; color: #0a0e14; }
+  .badge-done { background: rgba(255,255,255,0.08); color: #889; }
+  .badge-upcoming { background: rgba(255,255,255,0.05); color: #aab; }
+  .match-card .stage {
+    font-size: 12px;
+    color: #667;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .match-card .teams {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .match-card .score {
+    font-size: 24px;
+    font-weight: 900;
+    color: #d4af37;
+  }
+  .match-card .score .divider { color: #556; font-weight: 400; }
+  .match-card .note {
+    font-size: 12px;
+    color: #778;
+    margin-top: 4px;
+  }
+  .match-card .date {
+    font-size: 12px;
+    color: #667;
+    margin-top: 8px;
+  }
+
+  /* ── Final spotlight ── */
+  .final-spotlight {
+    background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(212,175,55,0.02));
+    border: 2px solid rgba(212,175,55,0.3);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    margin-top: 16px;
+  }
+  .final-spotlight .trophy {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+  .final-spotlight h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #d4af37;
+    margin-bottom: 8px;
+  }
+  .final-spotlight .teams {
+    font-size: 28px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .final-spotlight .venue {
+    font-size: 14px;
+    color: #8899aa;
+    margin-top: 8px;
+  }
+  .final-spotlight .date {
+    font-size: 13px;
+    color: #667;
+    margin-top: 4px;
+  }
+
+  /* ── Bracket summary ── */
+  .bracket-summary {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr 1px 1fr;
+    gap: 0;
+    align-items: center;
+    margin: 24px 0;
+    font-size: 12px;
+    overflow-x: auto;
+    min-width: 600px;
+  }
+  .bracket-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+  }
+  .bracket-divider {
+    width: 1px;
+    background: rgba(212,175,55,0.2);
+    align-self: stretch;
+  }
+  .bracket-slot {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .bracket-slot.winner { color: #d4af37; border-color: rgba(212,175,55,0.3); }
+  .bracket-label {
+    font-size: 10px;
+    color: #556;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: #445;
+    font-size: 12px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  @media (max-width: 640px) {
+    .match-grid { grid-template-columns: 1fr; }
+    .container { padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <h1>
+    <span class="white">FIFA WORLD CUP</span>
+    <span class="gold"> 2026</span>
+  </h1>
+  <p class="subtitle">美国 · 墨西哥 · 加拿大　|　6月11日 – 7月19日</p>
+  <div class="meta">
+    <span class="meta-item"><span class="meta-icon">🏟</span> 48 支球队</span>
+    <span class="meta-item"><span class="meta-icon">⚽</span> 104 场比赛</span>
+    <span class="meta-item"><span class="meta-icon">🏆</span> 决赛 · MetLife 体育场</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ── 当前阶段 ── -->
+  <h2 class="section-title"><span class="icon">🔥</span> 当前阶段：半决赛</h2>
+
+  <div class="match-grid">
+    <div class="match-card live">
+      <span class="badge badge-today">⚡ 今天</span>
+      <div class="stage">半决赛 · Semifinal</div>
+      <div class="teams">🇫🇷 法国 vs 西班牙 🇪🇸</div>
+      <div class="score"><span class="divider">—</span></div>
+      <div class="date">7月14日 · 15:00 ET</div>
+    </div>
+    <div class="match-card">
+      <span class="badge badge-upcoming">明天</span>
+      <div class="stage">半决赛 · Semifinal</div>
+      <div class="teams">🏴󠁧󠁢󠁥󠁮󠁧󠁿 英格兰 vs 阿根廷 🇦🇷</div>
+      <div class="score"><span class="divider">—</span></div>
+      <div class="date">7月15日 · 15:00 ET</div>
+    </div>
+  </div>
+
+  <!-- ── 四分之一决赛 ── -->
+  <h2 class="section-title"><span class="icon">🏅</span> ¼ 决赛（八强）</h2>
+  <div class="match-grid">
+    <div class="match-card">
+      <span class="badge badge-done">已结束</span>
+      <div class="teams">🇫🇷 法国 vs 摩洛哥 🇲🇦</div>
+      <div class="note">法国晋级</div>
+    </div>
+    <div class="match-card">
+      <span class="badge badge-done">已结束</span>
+      <div class="teams">🇪🇸 西班牙 vs 比利时 🇧🇪</div>
+      <div class="note">西班牙晋级</div>
+    </div>
+    <div class="match-card">
+      <span class="badge badge-done">已结束</span>
+      <div class="teams">🏴󠁧󠁢󠁥󠁮󠁧󠁿 英格兰 2–1 挪威 🇳🇴</div>
+      <div class="note">加时赛胜出</div>
+    </div>
+    <div class="match-card">
+      <span class="badge badge-done">已结束</span>
+      <div class="teams">🇦🇷 阿根廷 3–1 瑞士 🇨🇭</div>
+      <div class="note">阿根廷晋级</div>
+    </div>
+  </div>
+
+  <!-- ── 十六强 ── -->
+  <h2 class="section-title"><span class="icon">⚔️</span> ⅛ 决赛（十六强）</h2>
+  <div class="match-grid">
+    <div class="match-card">
+      <span class="badge badge-done">已结束</span>
+      <div class="teams">🇲🇦 摩洛哥 3–0 加拿大 🇨🇦</div>
+    </div>
+    <div class="match-card">
+      <span class="badge badge-done">已结束</span>
+      <div class="teams">🇫🇷 法国 1–0 巴拉圭 🇵🇾</div>
+    </div>
+    <div class="match-card">
+      <span class="badge badge-done">已结束</span>
+      <div class="teams">🇳🇴 挪威 2–1 巴西 🇧🇷</div>
+      <div class="note">🔥 挪威爆冷淘汰巴西</div>
+    </div>
+    <div class="match-card">
+      <span class="badge badge-done">已结束</span>
+      <div class="teams">🏴󠁧󠁢󠁥󠁮󠁧󠁿 英格兰 3–2 墨西哥 🇲🇽</div>
+    </div>
+    <div class="match-card">
+      <span class="badge badge-done">已结束</span>
+      <div class="teams">🇪🇸 西班牙 1–0 葡萄牙 🇵🇹</div>
+    </div>
+    <div class="match-card">
+      <span class="badge badge-done">已结束</span>
+      <div class="teams">🇧🇪 比利时 4–1 美国 🇺🇸</div>
+    </div>
+    <div class="match-card">
+      <span class="badge badge-done">已结束</span>
+      <div class="teams">🇦🇷 阿根廷 3–2 埃及 🇪🇬</div>
+    </div>
+    <div class="match-card">
+      <span class="badge badge-done">已结束</span>
+      <div class="teams">🇨🇭 瑞士 0–0 哥伦比亚 🇨🇴</div>
+      <div class="note">瑞士点球胜出</div>
+    </div>
+  </div>
+
+  <!-- ── 决赛 & 三四名 ── -->
+  <h2 class="section-title"><span class="icon">🏆</span> 决赛 & 三四名</h2>
+
+  <div class="match-grid">
+    <div class="match-card">
+      <span class="badge badge-upcoming">即将进行</span>
+      <div class="stage">三四名决赛 · Third Place</div>
+      <div class="teams" style="font-size:16px">待定 vs 待定</div>
+      <div class="date">7月18日</div>
+    </div>
+  </div>
+
+  <div class="final-spotlight">
+    <div class="trophy">🏆</div>
+    <h3>决赛 · THE FINAL</h3>
+    <div class="teams">待定 vs 待定</div>
+    <div class="venue">📍 MetLife 体育场 · 纽约 / 新泽西</div>
+    <div class="date">📅 2026年7月19日</div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  数据来源：FIFA 官方赛程 & 公开赛事报道 · 更新于 2026年7月14日
+</footer>
+
+</body>
+</html>
