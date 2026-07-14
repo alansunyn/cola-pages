@@ -1,0 +1,1 @@
+# cola-pages\n\nStatic pages deployed via Cola.
